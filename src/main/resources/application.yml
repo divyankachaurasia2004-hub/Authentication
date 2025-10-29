@@ -1,0 +1,32 @@
+# SERVER CONFIG
+server:
+  port: 8080
+
+# APPLICATION CONFIG
+spring:
+  application:
+    name: Authentication
+
+  # DATABASE CONFIGURATION
+  datasource:
+    url: jdbc:mysql://${MYSQL_HOST:localhost}:${MYSQL_PORT:3306}/authentication?createDatabaseIfNotExist=true
+    username: ${MYSQL_USERNAME:root}
+    password: "${MYSQL_PASSWORD:Java@2023}"
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  # JPA CONFIGURATION
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQL8Dialect
+    show-sql: true
+
+# SECURITY CONFIGURATION
+secret:
+  key: myjwttokensecretkeyissolongwhichis1234567890
+
+token:
+  issuer:
+    name: Open-Network
